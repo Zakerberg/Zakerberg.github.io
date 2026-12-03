@@ -73,9 +73,8 @@
 
 
 
-    
-        <link rel="stylesheet" type="text/css" href="/css/reward.css">
-    
+    <link rel="stylesheet" type="text/css" href="/css/reward.css">
+
 
 
     <script src="/js/image-loader.js"></script>
@@ -621,7 +620,8 @@
                 </div>
             </div>
             
-                <div id="reward" class="reward-popover">
+                
+<div id="reward" class="reward-popover">
     <button type="button" class="reward-link btn-floating btn-medium waves-effect waves-light red"
             aria-controls="rewardPanel" aria-expanded="false">赏</button>
 
@@ -655,8 +655,6 @@
         const trigger = reward.querySelector('.reward-link');
         const panel = reward.querySelector('.reward-panel');
         const closeButton = reward.querySelector('.reward-close');
-        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
         reward.querySelectorAll('.tabs').forEach(function (tabs) {
             $(tabs).tabs();
         });
@@ -667,24 +665,13 @@
             panel.setAttribute('aria-hidden', String(!isOpen));
         };
 
-        reward.addEventListener('mouseenter', function () {
-            if (supportsHover.matches) setOpen(true);
-        });
-        reward.addEventListener('mouseleave', function () {
-            if (supportsHover.matches) setOpen(false);
-        });
         trigger.addEventListener('click', function () {
-            setOpen(!reward.classList.contains('is-open'));
+            setOpen(true);
+            closeButton.focus();
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
             trigger.focus();
-        });
-        document.addEventListener('click', function (event) {
-            if (!reward.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') setOpen(false);
         });
     });
 </script>
@@ -753,18 +740,18 @@
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2025/05/30/g84/g84-4402/">
+                <a href="/2025/05/29/g84/g84-4700/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G84/G84-4402/G84-4402%20PRBUS%20%28Dell%29/1.jpeg" class="responsive-img" loading="lazy" alt="G84-4402">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G84/G84-4700/G84-4700%20LUCDE-0/0.webp" class="responsive-img" loading="lazy" alt="G84-4700">
                         
-                        <span class="card-title">G84-4402</span>
+                        <span class="card-title">G84-4700</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2025-05-30
+                                <i class="far fa-clock fa-fw icon-date"></i>2025-05-29
                             </span>
                         <span class="publish-author">
                             
@@ -777,14 +764,6 @@
                             
                         </span>
                     </div>
-                </div>
-                
-                <div class="card-action article-tags">
-                    
-                    <a href="/tags/DELL/">
-                        <span class="chip bg-color">DELL</span>
-                    </a>
-                    
                 </div>
                 
             </div>
@@ -984,6 +963,7 @@
         <button type="button" class="btn waves-effect waves-light" aria-controls="music-player-fixed-target">
             <span>嗨~Music</span>
         </button>
+        
         <div id="music-player-fixed-target"></div>
     </div>
     

@@ -73,9 +73,8 @@
 
 
 
-    
-        <link rel="stylesheet" type="text/css" href="/css/reward.css">
-    
+    <link rel="stylesheet" type="text/css" href="/css/reward.css">
+
 
 
     <script src="/js/image-loader.js"></script>
@@ -780,7 +779,8 @@
                 </div>
             </div>
             
-                <div id="reward" class="reward-popover">
+                
+<div id="reward" class="reward-popover">
     <button type="button" class="reward-link btn-floating btn-medium waves-effect waves-light red"
             aria-controls="rewardPanel" aria-expanded="false">赏</button>
 
@@ -814,8 +814,6 @@
         const trigger = reward.querySelector('.reward-link');
         const panel = reward.querySelector('.reward-panel');
         const closeButton = reward.querySelector('.reward-close');
-        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
         reward.querySelectorAll('.tabs').forEach(function (tabs) {
             $(tabs).tabs();
         });
@@ -826,24 +824,13 @@
             panel.setAttribute('aria-hidden', String(!isOpen));
         };
 
-        reward.addEventListener('mouseenter', function () {
-            if (supportsHover.matches) setOpen(true);
-        });
-        reward.addEventListener('mouseleave', function () {
-            if (supportsHover.matches) setOpen(false);
-        });
         trigger.addEventListener('click', function () {
-            setOpen(!reward.classList.contains('is-open'));
+            setOpen(true);
+            closeButton.focus();
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
             trigger.focus();
-        });
-        document.addEventListener('click', function (event) {
-            if (!reward.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') setOpen(false);
         });
     });
 </script>
@@ -877,12 +864,12 @@
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2025/07/23/g80/g80-3471/">
+                <a href="/2025/07/23/g80/g80-3456/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-3471%20HPMDE/G80-3471HPMDE-ref1-1.jpeg" class="responsive-img" loading="lazy" alt="G80-3471">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/0.jpg" class="responsive-img" loading="lazy" alt="G80-3456">
                         
-                        <span class="card-title">G80-3471</span>
+                        <span class="card-title">G80-3456</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -912,12 +899,12 @@
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2025/07/23/g80/g80-3456/">
+                <a href="/2025/07/23/g80/g80-3484/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/0.jpg" class="responsive-img" loading="lazy" alt="G80-3456">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-3484%20HKCUS/IMG_3591.JPG" class="responsive-img" loading="lazy" alt="G80-3484">
                         
-                        <span class="card-title">G80-3456</span>
+                        <span class="card-title">G80-3484</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -1135,6 +1122,7 @@
         <button type="button" class="btn waves-effect waves-light" aria-controls="music-player-fixed-target">
             <span>嗨~Music</span>
         </button>
+        
         <div id="music-player-fixed-target"></div>
     </div>
     

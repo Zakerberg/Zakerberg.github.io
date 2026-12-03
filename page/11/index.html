@@ -66,6 +66,9 @@
 
 
 
+    <link rel="stylesheet" type="text/css" href="/css/reward.css">
+
+
 
     <script src="/js/image-loader.js"></script>
 
@@ -1131,6 +1134,64 @@
         <button type="button" class="btn waves-effect waves-light" aria-controls="music-player-fixed-target">
             <span>嗨~Music</span>
         </button>
+        
+        
+<div id="reward" class="reward-popover reward-popover--home">
+    <button type="button" class="reward-link btn waves-effect waves-light"
+            aria-controls="rewardPanel" aria-expanded="false">打赏</button>
+
+    <div id="rewardPanel" class="reward-panel" role="dialog" aria-hidden="true" aria-label="赏他一个轴!">
+        <div class="reward-panel-content">
+            <button type="button" class="close reward-close" aria-label="关闭打赏二维码"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <h4 class="reward-title">赏他一个轴!</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        const reward = document.getElementById('reward');
+        if (!reward) return;
+
+        const trigger = reward.querySelector('.reward-link');
+        const panel = reward.querySelector('.reward-panel');
+        const closeButton = reward.querySelector('.reward-close');
+        reward.querySelectorAll('.tabs').forEach(function (tabs) {
+            $(tabs).tabs();
+        });
+
+        const setOpen = function (isOpen) {
+            reward.classList.toggle('is-open', isOpen);
+            trigger.setAttribute('aria-expanded', String(isOpen));
+            panel.setAttribute('aria-hidden', String(!isOpen));
+        };
+
+        trigger.addEventListener('click', function () {
+            setOpen(true);
+            closeButton.focus();
+        });
+        closeButton.addEventListener('click', function () {
+            setOpen(false);
+            trigger.focus();
+        });
+    });
+</script>
+
+        
         <div id="music-player-fixed-target"></div>
     </div>
     

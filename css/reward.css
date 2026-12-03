@@ -22,6 +22,26 @@
     cursor: pointer;
 }
 
+#reward.reward-popover--home {
+    margin: 0;
+    text-align: left;
+}
+
+#reward.reward-popover--home .reward-link {
+    width: 128px;
+    height: 36px;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 36px;
+    text-align: center;
+}
+
+.music-lazy-trigger--fixed > .btn {
+    width: 128px;
+    padding: 0;
+    text-align: center;
+}
+
 #reward::after {
     content: "";
     position: absolute;

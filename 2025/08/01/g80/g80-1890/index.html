@@ -75,9 +75,8 @@
 
 
 
-    
-        <link rel="stylesheet" type="text/css" href="/css/reward.css">
-    
+    <link rel="stylesheet" type="text/css" href="/css/reward.css">
+
 
 
     <script src="/js/image-loader.js"></script>
@@ -811,7 +810,8 @@
                 </div>
             </div>
             
-                <div id="reward" class="reward-popover">
+                
+<div id="reward" class="reward-popover">
     <button type="button" class="reward-link btn-floating btn-medium waves-effect waves-light red"
             aria-controls="rewardPanel" aria-expanded="false">赏</button>
 
@@ -845,8 +845,6 @@
         const trigger = reward.querySelector('.reward-link');
         const panel = reward.querySelector('.reward-panel');
         const closeButton = reward.querySelector('.reward-close');
-        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
         reward.querySelectorAll('.tabs').forEach(function (tabs) {
             $(tabs).tabs();
         });
@@ -857,24 +855,13 @@
             panel.setAttribute('aria-hidden', String(!isOpen));
         };
 
-        reward.addEventListener('mouseenter', function () {
-            if (supportsHover.matches) setOpen(true);
-        });
-        reward.addEventListener('mouseleave', function () {
-            if (supportsHover.matches) setOpen(false);
-        });
         trigger.addEventListener('click', function () {
-            setOpen(!reward.classList.contains('is-open'));
+            setOpen(true);
+            closeButton.focus();
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
             trigger.focus();
-        });
-        document.addEventListener('click', function (event) {
-            if (!reward.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') setOpen(false);
         });
     });
 </script>
@@ -908,12 +895,12 @@
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2025/08/01/g80/g80-1865/">
+                <a href="/2025/08/01/g80/g80-1869/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-1865/G80-1865%20LENEU%20%E7%99%BD%E8%BD%B4/8.JPG" class="responsive-img" loading="lazy" alt="G80-1865">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-1869/G80-1869%20HENUS%20%20%E5%A5%B6/IMG_2427.JPG" class="responsive-img" loading="lazy" alt="G80-1869">
                         
-                        <span class="card-title">G80-1865</span>
+                        <span class="card-title">G80-1869</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -934,14 +921,6 @@
                     </div>
                 </div>
                 
-                <div class="card-action article-tags">
-                    
-                    <a href="/tags/WNV-TEAMWORK/">
-                        <span class="chip bg-color">WNV-TEAMWORK</span>
-                    </a>
-                    
-                </div>
-                
             </div>
         </div>
         
@@ -951,18 +930,18 @@
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2025/08/01/g80/g80-1869/">
+                <a href="/2025/07/31/g80/g80-1931/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-1869/G80-1869%20HENUS%20%20%E5%A5%B6/IMG_2427.JPG" class="responsive-img" loading="lazy" alt="G80-1869">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-1931%20HAU%3F%20/g80-1931HAU-caps.jpg" class="responsive-img" loading="lazy" alt="G80-1931">
                         
-                        <span class="card-title">G80-1869</span>
+                        <span class="card-title">G80-1931</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2025-08-01
+                                <i class="far fa-clock fa-fw icon-date"></i>2025-07-31
                             </span>
                         <span class="publish-author">
                             
@@ -1174,6 +1153,7 @@
         <button type="button" class="btn waves-effect waves-light" aria-controls="music-player-fixed-target">
             <span>嗨~Music</span>
         </button>
+        
         <div id="music-player-fixed-target"></div>
     </div>
     

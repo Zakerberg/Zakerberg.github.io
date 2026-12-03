@@ -75,9 +75,8 @@
 
 
 
-    
-        <link rel="stylesheet" type="text/css" href="/css/reward.css">
-    
+    <link rel="stylesheet" type="text/css" href="/css/reward.css">
+
 
 
     <script src="/js/image-loader.js"></script>
@@ -801,7 +800,8 @@
                 </div>
             </div>
             
-                <div id="reward" class="reward-popover">
+                
+<div id="reward" class="reward-popover">
     <button type="button" class="reward-link btn-floating btn-medium waves-effect waves-light red"
             aria-controls="rewardPanel" aria-expanded="false">赏</button>
 
@@ -835,8 +835,6 @@
         const trigger = reward.querySelector('.reward-link');
         const panel = reward.querySelector('.reward-panel');
         const closeButton = reward.querySelector('.reward-close');
-        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
         reward.querySelectorAll('.tabs').forEach(function (tabs) {
             $(tabs).tabs();
         });
@@ -847,24 +845,13 @@
             panel.setAttribute('aria-hidden', String(!isOpen));
         };
 
-        reward.addEventListener('mouseenter', function () {
-            if (supportsHover.matches) setOpen(true);
-        });
-        reward.addEventListener('mouseleave', function () {
-            if (supportsHover.matches) setOpen(false);
-        });
         trigger.addEventListener('click', function () {
-            setOpen(!reward.classList.contains('is-open'));
+            setOpen(true);
+            closeButton.focus();
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
             trigger.focus();
-        });
-        document.addEventListener('click', function (event) {
-            if (!reward.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') setOpen(false);
         });
     });
 </script>
@@ -898,18 +885,18 @@
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2025/07/09/g80/g80-9009/">
+                <a href="/2025/07/10/g80/g80-8983/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-9009%20%28Reuters%E6%97%A9%E6%9C%9F%20AK124%29/G80-9009%20HAG/G80-9009HAG-ref1-1.jpeg" class="responsive-img" loading="lazy" alt="G80-9009">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-8983%20LUVDE-0/1.jpeg" class="responsive-img" loading="lazy" alt="G80-8983">
                         
-                        <span class="card-title">G80-9009</span>
+                        <span class="card-title">G80-8983</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="publish-info">
                         <span class="publish-date">
-                            <i class="far fa-clock fa-fw icon-date"></i>2025-07-09
+                            <i class="far fa-clock fa-fw icon-date"></i>2025-07-10
                         </span>
                         <span class="publish-author">
                             
@@ -924,14 +911,6 @@
                     </div>
                 </div>
                 
-                <div class="card-action article-tags">
-                    
-                    <a href="/tags/REUTERS/">
-                        <span class="chip bg-color">REUTERS</span>
-                    </a>
-                    
-                </div>
-                
             </div>
         </div>
         
@@ -941,12 +920,12 @@
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2025/07/09/g80/g80-9013/">
+                <a href="/2025/07/09/g80/g80-9009/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-9013%20HAD/G80-9013HAD_208.jpg" class="responsive-img" loading="lazy" alt="G80-9013">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-9009%20%28Reuters%E6%97%A9%E6%9C%9F%20AK124%29/G80-9009%20HAG/G80-9009HAG-ref1-1.jpeg" class="responsive-img" loading="lazy" alt="G80-9009">
                         
-                        <span class="card-title">G80-9013</span>
+                        <span class="card-title">G80-9009</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -969,8 +948,8 @@
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/phoneboard/">
-                        <span class="chip bg-color">phoneboard</span>
+                    <a href="/tags/REUTERS/">
+                        <span class="chip bg-color">REUTERS</span>
                     </a>
                     
                 </div>
@@ -1172,6 +1151,7 @@
         <button type="button" class="btn waves-effect waves-light" aria-controls="music-player-fixed-target">
             <span>嗨~Music</span>
         </button>
+        
         <div id="music-player-fixed-target"></div>
     </div>
     

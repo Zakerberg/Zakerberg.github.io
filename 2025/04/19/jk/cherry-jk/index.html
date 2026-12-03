@@ -36,13 +36,13 @@
     
     
     <meta property="article:published_time" content="2025-04-18T16:00:00.000Z">
-    <meta property="article:modified_time" content="2026-11-12T03:03:36.658Z">
+    <meta property="article:modified_time" content="2026-12-03T06:32:02.178Z">
     
     <meta property="article:section" content="JK">
     
     
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cherry JK","description":"Cherry JK 的图片、资料与整理记录。","url":"https://zakerberg.github.io/2025/04/19/jk/cherry-jk/","mainEntityOfPage":"https://zakerberg.github.io/2025/04/19/jk/cherry-jk/","datePublished":"2025-04-18T16:00:00.000Z","dateModified":"2026-11-12T03:03:36.658Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"Michael Bai"},"publisher":{"@type":"Person","name":"Michael Bai"},"image":["https://zakerberg.github.io/medias/banner/0.jpg"],"articleSection":"JK"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cherry JK","description":"Cherry JK 的图片、资料与整理记录。","url":"https://zakerberg.github.io/2025/04/19/jk/cherry-jk/","mainEntityOfPage":"https://zakerberg.github.io/2025/04/19/jk/cherry-jk/","datePublished":"2025-04-18T16:00:00.000Z","dateModified":"2026-12-03T06:32:02.178Z","inLanguage":"zh-CN","author":{"@type":"Person","name":"Michael Bai"},"publisher":{"@type":"Person","name":"Michael Bai"},"image":["https://zakerberg.github.io/medias/banner/0.jpg"],"articleSection":"JK"}</script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
 
 
@@ -73,9 +73,8 @@
 
 
 
-    
-        <link rel="stylesheet" type="text/css" href="/css/reward.css">
-    
+    <link rel="stylesheet" type="text/css" href="/css/reward.css">
+
 
 
     <script src="/js/image-loader.js"></script>
@@ -457,7 +456,8 @@
                 </div>
             </div>
             
-                <div id="reward" class="reward-popover">
+                
+<div id="reward" class="reward-popover">
     <button type="button" class="reward-link btn-floating btn-medium waves-effect waves-light red"
             aria-controls="rewardPanel" aria-expanded="false">赏</button>
 
@@ -491,8 +491,6 @@
         const trigger = reward.querySelector('.reward-link');
         const panel = reward.querySelector('.reward-panel');
         const closeButton = reward.querySelector('.reward-close');
-        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
         reward.querySelectorAll('.tabs').forEach(function (tabs) {
             $(tabs).tabs();
         });
@@ -503,24 +501,13 @@
             panel.setAttribute('aria-hidden', String(!isOpen));
         };
 
-        reward.addEventListener('mouseenter', function () {
-            if (supportsHover.matches) setOpen(true);
-        });
-        reward.addEventListener('mouseleave', function () {
-            if (supportsHover.matches) setOpen(false);
-        });
         trigger.addEventListener('click', function () {
-            setOpen(!reward.classList.contains('is-open'));
+            setOpen(true);
+            closeButton.focus();
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
             trigger.focus();
-        });
-        document.addEventListener('click', function (event) {
-            if (!reward.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') setOpen(false);
         });
     });
 </script>
@@ -812,6 +799,7 @@
         <button type="button" class="btn waves-effect waves-light" aria-controls="music-player-fixed-target">
             <span>嗨~Music</span>
         </button>
+        
         <div id="music-player-fixed-target"></div>
     </div>
     

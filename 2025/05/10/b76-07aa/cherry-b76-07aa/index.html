@@ -77,9 +77,8 @@
 
 
 
-    
-        <link rel="stylesheet" type="text/css" href="/css/reward.css">
-    
+    <link rel="stylesheet" type="text/css" href="/css/reward.css">
+
 
 
     <script src="/js/image-loader.js"></script>
@@ -808,7 +807,8 @@
                 </div>
             </div>
             
-                <div id="reward" class="reward-popover">
+                
+<div id="reward" class="reward-popover">
     <button type="button" class="reward-link btn-floating btn-medium waves-effect waves-light red"
             aria-controls="rewardPanel" aria-expanded="false">赏</button>
 
@@ -842,8 +842,6 @@
         const trigger = reward.querySelector('.reward-link');
         const panel = reward.querySelector('.reward-panel');
         const closeButton = reward.querySelector('.reward-close');
-        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
         reward.querySelectorAll('.tabs').forEach(function (tabs) {
             $(tabs).tabs();
         });
@@ -854,24 +852,13 @@
             panel.setAttribute('aria-hidden', String(!isOpen));
         };
 
-        reward.addEventListener('mouseenter', function () {
-            if (supportsHover.matches) setOpen(true);
-        });
-        reward.addEventListener('mouseleave', function () {
-            if (supportsHover.matches) setOpen(false);
-        });
         trigger.addEventListener('click', function () {
-            setOpen(!reward.classList.contains('is-open'));
+            setOpen(true);
+            closeButton.focus();
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
             trigger.focus();
-        });
-        document.addEventListener('click', function (event) {
-            if (!reward.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') setOpen(false);
         });
     });
 </script>
@@ -905,12 +892,12 @@
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2025/05/10/b80/cherry-b80-08ac/">
+                <a href="/2025/05/10/b80/cherry-b80-88ab/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20B80/B80-08AC/1.jpg" class="responsive-img" loading="lazy" alt="Cherry B80-08AC">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20B80/B80-88AB/1.jpg" class="responsive-img" loading="lazy" alt="Cherry B80-88AB">
                         
-                        <span class="card-title">Cherry B80-08AC</span>
+                        <span class="card-title">Cherry B80-88AB</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -948,12 +935,12 @@
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2025/05/10/b80/cherry-b80-40ab/">
+                <a href="/2025/05/10/bfn3/cherry-bfn3-8351/">
                     <div class="card-image">
                         
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20B80/B80-40AB/0.jpg" class="responsive-img" loading="lazy" alt="Cherry B80-40AB">
+                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20BFN3/BFN3-8351/1.jpg" class="responsive-img" loading="lazy" alt="Cherry BFN3-8351">
                         
-                        <span class="card-title">Cherry B80-40AB</span>
+                        <span class="card-title">Cherry BFN3-8351</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -965,8 +952,8 @@
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/B80/" class="post-category">
-                                    B80
+                            <a href="/categories/BFN3/" class="post-category">
+                                    BFN3
                                 </a>
                             
                             
@@ -976,16 +963,8 @@
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/M6/">
-                        <span class="chip bg-color">M6</span>
-                    </a>
-                    
-                    <a href="/tags/M5/">
-                        <span class="chip bg-color">M5</span>
-                    </a>
-                    
-                    <a href="/tags/M4/">
-                        <span class="chip bg-color">M4</span>
+                    <a href="/tags/%E7%94%B5%E5%AE%B9%E5%BC%8F/">
+                        <span class="chip bg-color">电容式</span>
                     </a>
                     
                 </div>
@@ -1187,6 +1166,7 @@
         <button type="button" class="btn waves-effect waves-light" aria-controls="music-player-fixed-target">
             <span>嗨~Music</span>
         </button>
+        
         <div id="music-player-fixed-target"></div>
     </div>
     
