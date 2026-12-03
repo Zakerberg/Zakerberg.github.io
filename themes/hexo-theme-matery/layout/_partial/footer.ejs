@@ -1,6 +1,13 @@
 <footer class="page-footer bg-color">
     <% if (theme.music.enable && theme.music.fixed) { %>
+        <% if (is_home() && theme.music.lazyLoad && theme.reward && theme.reward.enable) { %>
+        <div class="home-fixed-controls">
+            <%- partial('_widget/music') %>
+            <%- partial('_partial/reward') %>
+        </div>
+        <% } else { %>
         <%- partial('_widget/music') %>
+        <% } %>
     <% } %>
 
     <div class="container row center-align"
