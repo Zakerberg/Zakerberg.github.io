@@ -19,8 +19,10 @@
                     <div class="col s12 m12 l4">
                         <div class="profile center-align">
                             <div class="avatar">
-                                <img src="<%- theme.jsDelivr.url %><%- url_for(theme.profile.avatar) %>" alt="<%- config.author %>"
-                                     class="circle responsive-img avatar-img" loading="lazy">
+                                <button class="avatar-preview-trigger" type="button" aria-label="放大预览头像">
+                                    <img src="<%- theme.jsDelivr.url %><%- url_for(theme.profile.avatar) %>" alt="<%- config.author %>"
+                                         class="circle responsive-img avatar-img" loading="lazy">
+                                </button>
                             </div>
                             <div class="author">
                                 <div class="post-statis hide-on-large-only" data-aos="zoom-in-right">
@@ -63,3 +65,55 @@
         </div>
     </div>
 </main>
+
+<div id="avatarPreview" class="avatar-preview" role="dialog" aria-modal="true" aria-label="头像预览" aria-hidden="true" hidden>
+    <button class="avatar-preview-close" type="button" aria-label="关闭头像预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18.3 5.7 12 12m0 0-6.3 6.3M12 12l6.3 6.3M12 12 5.7 5.7" />
+        </svg>
+    </button>
+    <img class="avatar-preview-image" src="<%- theme.jsDelivr.url %><%- url_for(theme.profile.avatar) %>" alt="<%- config.author %>">
+</div>
+
+<script>
+    (function () {
+        var trigger = document.querySelector('.avatar-preview-trigger');
+        var preview = document.getElementById('avatarPreview');
+        var closeButton = preview && preview.querySelector('.avatar-preview-close');
+        var previousBodyOverflow;
+
+        if (!trigger || !preview || !closeButton) return;
+
+        function closePreview() {
+            if (preview.hidden) return;
+
+            preview.hidden = true;
+            preview.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = previousBodyOverflow;
+            trigger.focus();
+        }
+
+        trigger.addEventListener('click', function () {
+            previousBodyOverflow = document.body.style.overflow;
+            preview.hidden = false;
+            preview.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            closeButton.focus();
+        });
+
+        closeButton.addEventListener('click', closePreview);
+        preview.addEventListener('click', function (event) {
+            if (event.target === preview) closePreview();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (preview.hidden) return;
+
+            if (event.key === 'Escape') {
+                closePreview();
+            } else if (event.key === 'Tab') {
+                event.preventDefault();
+                closeButton.focus();
+            }
+        });
+    })();
+</script>

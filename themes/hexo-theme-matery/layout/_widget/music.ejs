@@ -51,6 +51,9 @@
         <button type="button" class="btn waves-effect waves-light" aria-controls="<%- musicTargetId %>">
             <span><%- theme.music.loadButtonText || '打开音乐播放器' %></span>
         </button>
+        <% if (theme.music.fixed && is_home() && theme.reward && theme.reward.enable) { %>
+        <%- partial('_partial/reward') %>
+        <% } %>
         <div id="<%- musicTargetId %>"></div>
     </div>
     <% } else { %>

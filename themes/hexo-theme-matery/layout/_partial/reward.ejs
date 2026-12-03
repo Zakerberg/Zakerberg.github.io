@@ -1,6 +1,7 @@
-<div id="reward" class="reward-popover">
-    <button type="button" class="reward-link btn-floating btn-medium waves-effect waves-light red"
-            aria-controls="rewardPanel" aria-expanded="false">赏</button>
+<% var isHomeReward = is_home(); %>
+<div id="reward" class="reward-popover<% if (isHomeReward) { %> reward-popover--home<% } %>">
+    <button type="button" class="reward-link<% if (isHomeReward) { %> btn waves-effect waves-light<% } else { %> btn-floating btn-medium waves-effect waves-light red<% } %>"
+            aria-controls="rewardPanel" aria-expanded="false"><%= isHomeReward ? '打赏' : '赏' %></button>
 
     <div id="rewardPanel" class="reward-panel" role="dialog" aria-hidden="true" aria-label="<%= theme.reward.title %>">
         <div class="reward-panel-content">
@@ -32,8 +33,6 @@
         const trigger = reward.querySelector('.reward-link');
         const panel = reward.querySelector('.reward-panel');
         const closeButton = reward.querySelector('.reward-close');
-        const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
         reward.querySelectorAll('.tabs').forEach(function (tabs) {
             $(tabs).tabs();
         });
@@ -44,24 +43,13 @@
             panel.setAttribute('aria-hidden', String(!isOpen));
         };
 
-        reward.addEventListener('mouseenter', function () {
-            if (supportsHover.matches) setOpen(true);
-        });
-        reward.addEventListener('mouseleave', function () {
-            if (supportsHover.matches) setOpen(false);
-        });
         trigger.addEventListener('click', function () {
-            setOpen(!reward.classList.contains('is-open'));
+            setOpen(true);
+            closeButton.focus();
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
             trigger.focus();
-        });
-        document.addEventListener('click', function (event) {
-            if (!reward.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') setOpen(false);
         });
     });
 </script>
