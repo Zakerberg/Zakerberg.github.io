@@ -48,9 +48,12 @@
             <i class="fas fa-music" aria-hidden="true"></i>&nbsp;&nbsp;<%- theme.music.title.show %>
         </div>
         <% } %>
-        <button type="button" class="btn waves-effect waves-light" aria-controls="<%- musicTargetId %>">
+        <button type="button" class="btn waves-effect waves-light<% if (theme.reward && theme.reward.enable) { %> floating-control-button<% } %>" aria-controls="<%- musicTargetId %>">
             <span><%- theme.music.loadButtonText || '打开音乐播放器' %></span>
         </button>
+        <% if (!theme.music.fixed && is_home() && theme.reward && theme.reward.enable) { %>
+        <%- partial('_partial/reward', { rewardInstanceId: 'inlineReward', floatingReward: true }) %>
+        <% } %>
         <div id="<%- musicTargetId %>"></div>
     </div>
     <% } else { %>

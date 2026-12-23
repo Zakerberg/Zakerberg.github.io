@@ -1,9 +1,9 @@
 <footer class="page-footer bg-color">
     <% if (theme.music.enable && theme.music.fixed) { %>
-        <% if (is_home() && theme.music.lazyLoad && theme.reward && theme.reward.enable) { %>
-        <div class="home-fixed-controls">
+        <% if (theme.music.lazyLoad && theme.reward && theme.reward.enable) { %>
+        <div class="floating-media-controls">
             <%- partial('_widget/music') %>
-            <%- partial('_partial/reward') %>
+            <%- partial('_partial/reward', { rewardInstanceId: 'floatingReward', floatingReward: true }) %>
         </div>
         <% } else { %>
         <%- partial('_widget/music') %>

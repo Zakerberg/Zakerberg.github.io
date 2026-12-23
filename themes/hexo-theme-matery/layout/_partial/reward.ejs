@@ -1,22 +1,25 @@
-<% var isHomeReward = is_home(); %>
-<div id="reward" class="reward-popover<% if (isHomeReward) { %> reward-popover--home<% } %>">
-    <button type="button" class="reward-link<% if (isHomeReward) { %> btn waves-effect waves-light<% } else { %> btn-floating btn-medium waves-effect waves-light red<% } %>"
-            aria-controls="rewardPanel" aria-expanded="false"><%= isHomeReward ? '打赏' : '赏' %></button>
+<%
+    var rewardPopoverId = typeof rewardInstanceId !== 'undefined' && rewardInstanceId ? rewardInstanceId : 'reward';
+    var isFloatingReward = typeof floatingReward !== 'undefined' && floatingReward;
+%>
+<div id="<%- rewardPopoverId %>" class="reward-popover<% if (isFloatingReward) { %> reward-popover--floating<% } %>">
+    <button type="button" class="reward-link<% if (isFloatingReward) { %> btn waves-effect waves-light floating-control-button<% } else { %> btn-floating btn-medium waves-effect waves-light red<% } %>"
+            aria-controls="<%- rewardPopoverId %>Panel" aria-expanded="false"><%= isFloatingReward ? '打赏' : '赏' %></button>
 
-    <div id="rewardPanel" class="reward-panel" role="dialog" aria-hidden="true" aria-label="<%= theme.reward.title %>">
+    <div id="<%- rewardPopoverId %>Panel" class="reward-panel" role="dialog" aria-hidden="true" aria-label="<%= theme.reward.title %>">
         <div class="reward-panel-content">
             <button type="button" class="close reward-close" aria-label="关闭打赏二维码"><i class="fas fa-times" aria-hidden="true"></i></button>
             <h4 class="reward-title"><%= theme.reward.title %></h4>
             <div class="reward-content">
                 <div class="reward-tabs">
                     <ul class="tabs row">
-                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
-                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#<%- rewardPopoverId %>-alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#<%- rewardPopoverId %>-wechat">微 信</a></li>
                     </ul>
-                    <div id="alipay">
+                    <div id="<%- rewardPopoverId %>-alipay">
                         <img src="<%- theme.jsDelivr.url %><%- url_for(theme.reward.alipay) %>" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
                     </div>
-                    <div id="wechat">
+                    <div id="<%- rewardPopoverId %>-wechat">
                         <img src="<%- theme.jsDelivr.url %><%- url_for(theme.reward.wechat) %>" class="reward-img" alt="微信打赏二维码" loading="lazy">
                     </div>
                 </div>
@@ -27,7 +30,7 @@
 
 <script>
     $(function () {
-        const reward = document.getElementById('reward');
+        const reward = document.getElementById('<%- rewardPopoverId %>');
         if (!reward) return;
 
         const trigger = reward.querySelector('.reward-link');

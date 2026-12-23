@@ -699,27 +699,37 @@ article .card-image.image-load-shell.home-card-image.is-missing .card-title {
     align-items: flex-start;
 }
 
-.home-fixed-controls {
+.floating-media-controls {
+    --floating-control-left: 16px;
+    --floating-control-width: 128px;
+    --floating-control-height: 36px;
+    --floating-control-gap: 0.5rem;
+    --floating-panel-gap: 14px;
     position: fixed;
-    left: 16px;
+    left: var(--floating-control-left);
     bottom: 16px;
     z-index: 997;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: var(--floating-control-gap);
 }
 
-.home-fixed-controls > div {
+.floating-media-controls > div {
     margin: 0;
 }
 
-.home-fixed-controls .music-lazy-trigger--fixed {
+.floating-media-controls .music-lazy-trigger--fixed {
     position: static;
     left: auto;
     bottom: auto;
     z-index: auto;
     gap: 0;
+}
+
+.floating-media-controls .reward-popover--floating {
+    margin: 0;
+    text-align: left;
 }
 
 .music-lazy-trigger .btn {
@@ -730,6 +740,38 @@ article .card-image.image-load-shell.home-card-image.is-missing .card-title {
 .music-lazy-trigger--fixed .btn {
     border-radius: 999px;
     box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+
+.floating-control-button {
+    display: inline-block;
+    width: var(--floating-control-width, 128px);
+    height: var(--floating-control-height, 36px);
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    color: #fff !important;
+    background-color: #0f9d58 !important;
+    background-image: var(--cherry-action-gradient) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    font-size: 1rem;
+    line-height: var(--floating-control-height, 36px);
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Keep the floating reward trigger visually identical to the music trigger. */
+.floating-media-controls .reward-popover--floating .reward-link.floating-control-button {
+    width: var(--floating-control-width);
+    height: var(--floating-control-height);
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    color: #fff !important;
+    background-color: #0f9d58 !important;
+    background-image: var(--cherry-action-gradient) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    font-size: 1rem;
+    line-height: var(--floating-control-height);
 }
 
 .music-lazy-trigger--loaded {
