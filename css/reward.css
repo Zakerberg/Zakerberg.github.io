@@ -1,4 +1,4 @@
-#reward {
+.reward-popover {
     position: relative;
     z-index: 20;
     width: max-content;
@@ -8,41 +8,21 @@
     text-align: center;
 }
 
-#reward .reward-link {
+.reward-popover:not(.reward-popover--floating) .reward-link {
     font-size: 1.4rem;
     line-height: 38px;
 }
 
-#reward .btn-floating:hover {
+.reward-popover .btn-floating:hover {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-#reward .reward-link {
+.reward-popover .reward-link {
     border: 0;
     cursor: pointer;
 }
 
-#reward.reward-popover--home {
-    margin: 0;
-    text-align: left;
-}
-
-#reward.reward-popover--home .reward-link {
-    width: 128px;
-    height: 36px;
-    padding: 0;
-    font-size: 1rem;
-    line-height: 36px;
-    text-align: center;
-}
-
-.music-lazy-trigger--fixed > .btn {
-    width: 128px;
-    padding: 0;
-    text-align: center;
-}
-
-#reward::after {
+.reward-popover::after {
     content: "";
     position: absolute;
     top: 0;
@@ -51,7 +31,7 @@
     height: 100%;
 }
 
-#reward .reward-panel {
+.reward-popover .reward-panel {
     position: absolute;
     top: 50%;
     left: calc(100% + 14px);
@@ -69,23 +49,23 @@
     transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
 }
 
-#reward.is-open .reward-panel {
+.reward-popover.is-open .reward-panel {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: translate(0, -50%) scale(1);
 }
 
-#reward .reward-title {
+.reward-popover .reward-title {
     margin: 15px auto;
     padding-bottom: 5px;
 }
 
-#reward .reward-panel-content {
+.reward-popover .reward-panel-content {
     padding: 10px;
 }
 
-#reward .close {
+.reward-popover .close {
     position: absolute;
     right: 15px;
     top: 15px;
@@ -98,7 +78,7 @@
     cursor: pointer;
 }
 
-#reward .close:hover {
+.reward-popover .close:hover {
     color: #ef5350;
     transform: scale(1.3);
     -moz-transform:scale(1.3);
@@ -106,7 +86,7 @@
     -o-transform:scale(1.3);
 }
 
-#reward .reward-tabs {
+.reward-popover .reward-tabs {
     margin: 0 auto;
     width: 210px;
 }
@@ -152,13 +132,13 @@
 }
 
 @media only screen and (max-width: 380px) {
-    #reward .reward-panel {
+    .reward-popover .reward-panel {
         width: min(320px, calc(100vw - 24px));
     }
 }
 
 @media only screen and (max-width: 600px) {
-    #reward::after {
+    .reward-popover::after {
         top: auto;
         right: 0;
         bottom: 100%;
@@ -167,7 +147,7 @@
         height: 10px;
     }
 
-    #reward .reward-panel {
+    .reward-popover .reward-panel {
         top: auto;
         bottom: calc(100% + 10px);
         left: 50%;
@@ -175,12 +155,78 @@
         transform-origin: bottom center;
     }
 
-    #reward.is-open .reward-panel {
+    .reward-popover.is-open .reward-panel {
         transform: translate(-50%, 0) scale(1);
     }
 }
 
-body.DarkMode #reward .reward-panel {
+/* Keep the inline floating reward button's panel above it. */
+.reward-popover--floating .reward-panel {
+    top: auto;
+    bottom: calc(100% + 10px);
+    left: 0;
+    width: min(320px, calc(100vw - 24px));
+    height: min(350px, calc(100vh - 84px));
+    max-height: calc(100vh - 84px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform: translateY(10px) scale(0.98);
+    transform-origin: bottom left;
+}
+
+.reward-popover--floating.is-open .reward-panel {
+    transform: translateY(0) scale(1);
+}
+
+/* On the homepage, open the panel to the right of the music button and fit it in the viewport. */
+.floating-media-controls .reward-popover--floating .reward-panel {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + var(--floating-control-gap, 0.5rem));
+    left: calc(100% + var(--floating-panel-gap, 14px));
+    width: min(320px, calc(100vw - var(--floating-control-left, 16px) - var(--floating-control-width, 128px) - var(--floating-panel-gap, 14px) - 16px));
+    height: auto;
+    box-sizing: border-box;
+    max-height: calc(100vh - 120px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform: translateY(10px) scale(0.98);
+    transform-origin: bottom left;
+}
+
+.floating-media-controls .reward-popover--floating.is-open .reward-panel {
+    transform: translateY(0) scale(1);
+}
+
+.floating-media-controls .reward-popover--floating::after {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 100%;
+    width: var(--floating-panel-gap, 14px);
+    height: 100%;
+}
+
+.floating-media-controls .reward-popover--floating .reward-tabs {
+    width: min(210px, 100%);
+}
+
+.floating-media-controls .reward-popover--floating .reward-img {
+    width: min(210px, 100%, max(72px, calc(100vh - 250px)));
+    height: auto;
+}
+
+@media only screen and (max-height: 520px) {
+    .floating-media-controls .reward-popover--floating .reward-panel {
+        max-height: calc(100vh - 96px);
+    }
+
+    .floating-media-controls .reward-popover--floating .reward-img {
+        width: min(210px, 100%, max(64px, calc(100vh - 220px)));
+    }
+}
+
+body.DarkMode .reward-popover .reward-panel {
     color: #dbe8e2;
     background: #26332d;
 }

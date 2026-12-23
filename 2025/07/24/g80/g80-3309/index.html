@@ -795,13 +795,13 @@
             <div class="reward-content">
                 <div class="reward-tabs">
                     <ul class="tabs row">
-                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
-                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#reward-alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#reward-wechat">微 信</a></li>
                     </ul>
-                    <div id="alipay">
+                    <div id="reward-alipay">
                         <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
                     </div>
-                    <div id="wechat">
+                    <div id="reward-wechat">
                         <img src="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码" loading="lazy">
                     </div>
                 </div>
@@ -868,41 +868,6 @@
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2025/07/25/g80/g80-3294/">
-                    <div class="card-image">
-                        
-                        <img src="https://cherrybai.oss-cn-beijing.aliyuncs.com/Cherry/Cherry%20G80/G80-3294%20LAMDE/4.jpeg" class="responsive-img" loading="lazy" alt="G80-3294">
-                        
-                        <span class="card-title">G80-3294</span>
-                    </div>
-                </a>
-                <div class="card-content article-content">
-                    <div class="publish-info">
-                        <span class="publish-date">
-                            <i class="far fa-clock fa-fw icon-date"></i>2025-07-25
-                        </span>
-                        <span class="publish-author">
-                            
-                            <i class="fas fa-bookmark fa-fw icon-category"></i>
-                            
-                            <a href="/categories/G80/" class="post-category">
-                                    G80
-                                </a>
-                            
-                            
-                        </span>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-        
-        
-        <div class="article col s12 m6" data-aos="fade-up">
-            <div class="article-badge right-badge text-color">
-                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
-            </div>
-            <div class="card">
                 <a href="/2025/07/24/g80/g80-3314/">
                     <div class="card-image">
                         
@@ -913,9 +878,9 @@
                 </a>
                 <div class="card-content article-content">
                     <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2025-07-24
-                            </span>
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2025-07-24
+                        </span>
                         <span class="publish-author">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
@@ -933,6 +898,50 @@
                     
                     <a href="/tags/TRIAD/">
                         <span class="chip bg-color">TRIAD</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2025/07/23/jd/cherry-jd-857k/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/8.jpg" class="responsive-img" loading="lazy" alt="Cherry JD-857K">
+                        
+                        <span class="card-title">Cherry JD-857K</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2025-07-23
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/JD/" class="post-category">
+                                    JD
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/FCC-%E8%AE%A4%E8%AF%81/">
+                        <span class="chip bg-color">FCC 认证</span>
                     </a>
                     
                 </div>
@@ -1096,7 +1105,8 @@
     <footer class="page-footer bg-color">
     
         
-        
+        <div class="floating-media-controls">
+            
 
 <style>
     .aplayer .aplayer-lrc p {
@@ -1132,9 +1142,10 @@
     
     <div id="music-player-fixed-shell" class="music-lazy-trigger music-lazy-trigger--fixed">
         
-        <button type="button" class="btn waves-effect waves-light" aria-controls="music-player-fixed-target">
+        <button type="button" class="btn waves-effect waves-light floating-control-button" aria-controls="music-player-fixed-target">
             <span>嗨~Music</span>
         </button>
+        
         <div id="music-player-fixed-target"></div>
     </div>
     
@@ -1222,6 +1233,63 @@
 </script>
 
 
+            
+<div id="floatingReward" class="reward-popover reward-popover--floating">
+    <button type="button" class="reward-link btn waves-effect waves-light floating-control-button"
+            aria-controls="floatingRewardPanel" aria-expanded="false">打赏</button>
+
+    <div id="floatingRewardPanel" class="reward-panel" role="dialog" aria-hidden="true" aria-label="赏他一个轴!">
+        <div class="reward-panel-content">
+            <button type="button" class="close reward-close" aria-label="关闭打赏二维码"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <h4 class="reward-title">赏他一个轴!</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#floatingReward-alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#floatingReward-wechat">微 信</a></li>
+                    </ul>
+                    <div id="floatingReward-alipay">
+                        <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
+                    </div>
+                    <div id="floatingReward-wechat">
+                        <img src="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        const reward = document.getElementById('floatingReward');
+        if (!reward) return;
+
+        const trigger = reward.querySelector('.reward-link');
+        const panel = reward.querySelector('.reward-panel');
+        const closeButton = reward.querySelector('.reward-close');
+        reward.querySelectorAll('.tabs').forEach(function (tabs) {
+            $(tabs).tabs();
+        });
+
+        const setOpen = function (isOpen) {
+            reward.classList.toggle('is-open', isOpen);
+            trigger.setAttribute('aria-expanded', String(isOpen));
+            panel.setAttribute('aria-hidden', String(!isOpen));
+        };
+
+        trigger.addEventListener('click', function () {
+            setOpen(true);
+            closeButton.focus();
+        });
+        closeButton.addEventListener('click', function () {
+            setOpen(false);
+            trigger.focus();
+        });
+    });
+</script>
+
+        </div>
         
     
 
