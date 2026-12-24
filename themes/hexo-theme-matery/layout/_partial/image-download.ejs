@@ -4,7 +4,7 @@
     <h2 id="download-title">赏我一颗轴 ☕</h2>
     <p>收藏不易，分享快乐。<br>如果喜欢这些照片，欢迎随意打赏。</p>
     <div class="download-codes">
-        <% for (const [key, label] of [['wechat', '微信支付'], ['alipay', '支付宝']]) { %>
+        <% for (const [key, label] of [['wechat', '微信支付'], ['alipay', '支付宝'], ['paypal', 'PayPal']]) { %>
             <div>
                 <img loading="lazy" src="<%= url_for(theme.reward[key]) %>" alt="<%= label %>打赏二维码">
                 <%= label %>

@@ -197,6 +197,7 @@ reward:
   title: 赏他一个轴! 
   wechat: /medias/reward/wechat.jpg
   alipay: /medias/reward/alipay.jpg
+  paypal: /medias/reward/paypal.png
 
 # 是否激活复制文章时追加博客和作者的版权信息.
 copyright:

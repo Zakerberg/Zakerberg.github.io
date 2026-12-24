@@ -12,16 +12,17 @@
             <h4 class="reward-title"><%= theme.reward.title %></h4>
             <div class="reward-content">
                 <div class="reward-tabs">
+                    <% const methods = [['alipay', '支付宝'], ['wechat', '微信'], ['paypal', 'PayPal']]; %>
                     <ul class="tabs row">
-                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#<%- rewardPopoverId %>-alipay">支付宝</a></li>
-                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#<%- rewardPopoverId %>-wechat">微 信</a></li>
+                        <% for (const [key, label] of methods) { %>
+                            <li class="tab col s4 <%= key %>-tab waves-effect waves-light"><a href="#<%= rewardPopoverId %>-<%= key %>"><%= label %></a></li>
+                        <% } %>
                     </ul>
-                    <div id="<%- rewardPopoverId %>-alipay">
-                        <img src="<%- theme.jsDelivr.url %><%- url_for(theme.reward.alipay) %>" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
-                    </div>
-                    <div id="<%- rewardPopoverId %>-wechat">
-                        <img src="<%- theme.jsDelivr.url %><%- url_for(theme.reward.wechat) %>" class="reward-img" alt="微信打赏二维码" loading="lazy">
-                    </div>
+                    <% for (const [key, label] of methods) { %>
+                        <div id="<%= rewardPopoverId %>-<%= key %>">
+                            <img src="<%- theme.jsDelivr.url %><%- url_for(theme.reward[key]) %>" class="reward-img" alt="<%= label %>打赏二维码" loading="lazy">
+                        </div>
+                    <% } %>
                 </div>
             </div>
         </div>
@@ -48,7 +49,13 @@
 
         trigger.addEventListener('click', function () {
             setOpen(true);
-            closeButton.focus();
+            closeButton.focus({ preventScroll: true });
+            if (!reward.classList.contains('reward-popover--floating')) {
+                const bounds = panel.getBoundingClientRect();
+                if (bounds.top < 70 || bounds.bottom > window.innerHeight - 100) {
+                    panel.scrollIntoView({ block: 'center', behavior: 'instant' });
+                }
+            }
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
