@@ -137,8 +137,9 @@ body.DarkMode #waline .wl-card .wl-meta span{
     background: #666666;
 }
 
+body.DarkMode .download-codes img,
 body.DarkMode .reward-tabs img {
-    filter: invert(0.9) !important;
+    filter: none !important;
 }
 
 body.DarkMode .tabs .tab a,

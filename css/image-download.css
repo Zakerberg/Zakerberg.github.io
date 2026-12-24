@@ -1,5 +1,5 @@
 #image-download {
-    width: min(420px, 94vw);
+    width: min(590px, 96vw);
     max-height: 92vh;
     padding: 28px 6px 20px;
     border: 0;
@@ -25,15 +25,15 @@
 }
 #image-download h2 { font-size: 22px; margin: 0; }
 #image-download p { margin: 12px 0 16px; }
-.download-codes { display: flex; justify-content: center; gap: 4%; }
-.download-codes div { width: 41%; font-size: 14px; }
+.download-codes { display: flex; justify-content: center; gap: 2%; }
+.download-codes div { width: 30%; font-size: 14px; }
 .download-codes img {
     display: block;
     width: 100%;
     aspect-ratio: 1;
     object-fit: contain;
     margin-bottom: 6px;
-    padding: 6px;
+    padding: clamp(2px, 0.8vw, 6px);
     border-radius: 10px;
     background: white;
     -webkit-touch-callout: default;

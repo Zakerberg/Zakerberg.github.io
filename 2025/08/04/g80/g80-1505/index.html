@@ -85,9 +85,9 @@
      <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2522521814859993"
      crossorigin="anonymous"></script>
-<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Cherry" type="application/atom+xml">
-
+<meta name="generator" content="Hexo 7.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="Cherry" type="application/atom+xml">
 </head>
 
 
@@ -795,16 +795,29 @@
             <h4 class="reward-title">赏他一个轴!</h4>
             <div class="reward-content">
                 <div class="reward-tabs">
+                    
                     <ul class="tabs row">
-                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#reward-alipay">支付宝</a></li>
-                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#reward-wechat">微 信</a></li>
+                        
+                            <li class="tab col s4 alipay-tab waves-effect waves-light"><a href="#reward-alipay">支付宝</a></li>
+                        
+                            <li class="tab col s4 wechat-tab waves-effect waves-light"><a href="#reward-wechat">微信</a></li>
+                        
+                            <li class="tab col s4 paypal-tab waves-effect waves-light"><a href="#reward-paypal">PayPal</a></li>
+                        
                     </ul>
-                    <div id="reward-alipay">
-                        <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
-                    </div>
-                    <div id="reward-wechat">
-                        <img src="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码" loading="lazy">
-                    </div>
+                    
+                        <div id="reward-alipay">
+                            <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
+                        </div>
+                    
+                        <div id="reward-wechat">
+                            <img src="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码" loading="lazy">
+                        </div>
+                    
+                        <div id="reward-paypal">
+                            <img src="/medias/reward/paypal.png" class="reward-img" alt="PayPal打赏二维码" loading="lazy">
+                        </div>
+                    
                 </div>
             </div>
         </div>
@@ -831,7 +844,13 @@
 
         trigger.addEventListener('click', function () {
             setOpen(true);
-            closeButton.focus();
+            closeButton.focus({ preventScroll: true });
+            if (!reward.classList.contains('reward-popover--floating')) {
+                const bounds = panel.getBoundingClientRect();
+                if (bounds.top < 70 || bounds.bottom > window.innerHeight - 100) {
+                    panel.scrollIntoView({ block: 'center', behavior: 'instant' });
+                }
+            }
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
@@ -1228,16 +1247,29 @@
             <h4 class="reward-title">赏他一个轴!</h4>
             <div class="reward-content">
                 <div class="reward-tabs">
+                    
                     <ul class="tabs row">
-                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#floatingReward-alipay">支付宝</a></li>
-                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#floatingReward-wechat">微 信</a></li>
+                        
+                            <li class="tab col s4 alipay-tab waves-effect waves-light"><a href="#floatingReward-alipay">支付宝</a></li>
+                        
+                            <li class="tab col s4 wechat-tab waves-effect waves-light"><a href="#floatingReward-wechat">微信</a></li>
+                        
+                            <li class="tab col s4 paypal-tab waves-effect waves-light"><a href="#floatingReward-paypal">PayPal</a></li>
+                        
                     </ul>
-                    <div id="floatingReward-alipay">
-                        <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
-                    </div>
-                    <div id="floatingReward-wechat">
-                        <img src="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码" loading="lazy">
-                    </div>
+                    
+                        <div id="floatingReward-alipay">
+                            <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码" loading="lazy">
+                        </div>
+                    
+                        <div id="floatingReward-wechat">
+                            <img src="/medias/reward/wechat.jpg" class="reward-img" alt="微信打赏二维码" loading="lazy">
+                        </div>
+                    
+                        <div id="floatingReward-paypal">
+                            <img src="/medias/reward/paypal.png" class="reward-img" alt="PayPal打赏二维码" loading="lazy">
+                        </div>
+                    
                 </div>
             </div>
         </div>
@@ -1264,7 +1296,13 @@
 
         trigger.addEventListener('click', function () {
             setOpen(true);
-            closeButton.focus();
+            closeButton.focus({ preventScroll: true });
+            if (!reward.classList.contains('reward-popover--floating')) {
+                const bounds = panel.getBoundingClientRect();
+                if (bounds.top < 70 || bounds.bottom > window.innerHeight - 100) {
+                    panel.scrollIntoView({ block: 'center', behavior: 'instant' });
+                }
+            }
         });
         closeButton.addEventListener('click', function () {
             setOpen(false);
@@ -1545,6 +1583,11 @@ $(function () {
             <div>
                 <img loading="lazy" src="/medias/reward/alipay.jpg" alt="支付宝打赏二维码">
                 支付宝
+            </div>
+        
+            <div>
+                <img loading="lazy" src="/medias/reward/paypal.png" alt="PayPal打赏二维码">
+                PayPal
             </div>
         
     </div>

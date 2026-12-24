@@ -107,13 +107,21 @@
 }
 
 .reward-tabs .tab a {
-    color: #fff;
-    background-color: #ccc;
+    padding: 0;
+    text-transform: none;
+    font-size: 13px;
+    color: #35445a;
+    background-color: #eef1f5;
 }
 
 .reward-tabs .tab a:hover {
-    background-color: #ccc;
-    color: #fff;
+    background-color: #dae2ec;
+    color: #213550;
+}
+
+.reward-tabs .paypal-tab .active {
+    color: white !important;
+    background-color: #003087 !important;
 }
 
 .reward-tabs .wechat-tab .active {
