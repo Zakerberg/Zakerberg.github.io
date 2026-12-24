@@ -198,6 +198,7 @@ reward:
   wechat: /medias/reward/wechat.jpg
   alipay: /medias/reward/alipay.jpg
   paypal: /medias/reward/paypal.png
+  paypal_url: https://www.paypal.com/ncp/payment/L8C6WUXY2X3TC
 
 # 是否激活复制文章时追加博客和作者的版权信息.
 copyright:

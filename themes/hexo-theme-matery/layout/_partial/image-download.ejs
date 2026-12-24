@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<%= url_for('/css/image-download.css') %>">
+<link rel="stylesheet" href="<%= url_for('/css/image-download.css') %>?v=2">
 <dialog id="image-download" aria-labelledby="download-title">
     <button type="button" aria-label="关闭下载提示">×</button>
     <h2 id="download-title">赏我一颗轴 ☕</h2>
@@ -6,8 +6,12 @@
     <div class="download-codes">
         <% for (const [key, label] of [['wechat', '微信支付'], ['alipay', '支付宝'], ['paypal', 'PayPal']]) { %>
             <div>
-                <img loading="lazy" src="<%= url_for(theme.reward[key]) %>" alt="<%= label %>打赏二维码">
-                <%= label %>
+                <% if (key === 'paypal') { %>
+                    <%- partial('_partial/paypal-link') %>
+                <% } else { %>
+                    <img loading="lazy" src="<%= url_for(theme.reward[key]) %>" alt="<%= label %>打赏二维码">
+                    <%= label %>
+                <% } %>
             </div>
         <% } %>
     </div>
@@ -15,4 +19,4 @@
     <label><input type="checkbox"><span>今天不再提示</span></label>
     <small>打赏随意，下载自由。</small>
 </dialog>
-<script defer src="<%= url_for('/js/image-download.js') %>"></script>
+<script defer src="<%= url_for('/js/image-download.js') %>?v=2"></script>

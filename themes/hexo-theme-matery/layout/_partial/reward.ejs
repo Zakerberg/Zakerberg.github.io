@@ -20,7 +20,11 @@
                     </ul>
                     <% for (const [key, label] of methods) { %>
                         <div id="<%= rewardPopoverId %>-<%= key %>">
-                            <img src="<%- theme.jsDelivr.url %><%- url_for(theme.reward[key]) %>" class="reward-img" alt="<%= label %>打赏二维码" loading="lazy">
+                            <% if (key === 'paypal') { %>
+                                <%- partial('_partial/paypal-link') %>
+                            <% } else { %>
+                                <img src="<%- theme.jsDelivr.url %><%- url_for(theme.reward[key]) %>" class="reward-img" alt="<%= label %>打赏二维码" loading="lazy">
+                            <% } %>
                         </div>
                     <% } %>
                 </div>

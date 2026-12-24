@@ -2,7 +2,7 @@
     const dialog = document.getElementById('image-download');
     if (!dialog || !dialog.showModal) return;
 
-    const save = dialog.querySelector('a');
+    const save = dialog.querySelector('a[download]');
     const skip = dialog.querySelector('input');
     const key = 'cherry.download.skipDate';
     const today = () => new Date().toDateString();
