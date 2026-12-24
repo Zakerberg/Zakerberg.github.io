@@ -38,7 +38,7 @@
     background: white;
     -webkit-touch-callout: default;
 }
-#image-download a {
+#image-download a[download] {
     display: block;
     width: 86%;
     padding: 12px;
@@ -48,7 +48,7 @@
     color: white;
     font-weight: bold;
 }
-#image-download a:hover { background: #065c44; }
+#image-download a[download]:hover { background: #065c44; }
 #image-download label { color: inherit; }
 #image-download input:focus-visible + span { outline: 2px solid currentColor; }
 #image-download small { display: block; margin-top: 6px; opacity: .75; }
