@@ -11,6 +11,9 @@
     <%- partial('_partial/search') %>
     <%- partial('_widget/day-night') %>
     <%- partial('_partial/back-top') %>
+    <% if (theme.reward.enable) { %>
+        <%- partial('_partial/image-download') %>
+    <% } %>
 
     <script src="<%- theme.jsDelivr.url %><%- url_for(theme.libs.js.materialize) %>"></script>
     <script src="<%- theme.jsDelivr.url %><%- url_for(theme.libs.js.masonry) %>"></script>
