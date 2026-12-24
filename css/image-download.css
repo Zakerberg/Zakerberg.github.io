@@ -1,0 +1,54 @@
+#image-download {
+    width: min(420px, 94vw);
+    max-height: 92vh;
+    padding: 28px 6px 20px;
+    border: 0;
+    border-radius: 18px;
+    text-align: center;
+    background: white;
+    color: #273746;
+    line-height: 1.6;
+}
+.DarkMode #image-download { background: #24292f; color: #f1f4f6; }
+#image-download::backdrop { background: rgba(0,0,0,.68); }
+#image-download button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 26px;
+    cursor: pointer;
+}
+#image-download h2 { font-size: 22px; margin: 0; }
+#image-download p { margin: 12px 0 16px; }
+.download-codes { display: flex; justify-content: center; gap: 4%; }
+.download-codes div { width: 41%; font-size: 14px; }
+.download-codes img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin-bottom: 6px;
+    padding: 6px;
+    border-radius: 10px;
+    background: white;
+    -webkit-touch-callout: default;
+}
+#image-download a {
+    display: block;
+    width: 86%;
+    padding: 12px;
+    margin: 18px auto 14px;
+    border-radius: 24px;
+    background: #087555;
+    color: white;
+    font-weight: bold;
+}
+#image-download a:hover { background: #065c44; }
+#image-download label { color: inherit; }
+#image-download input:focus-visible + span { outline: 2px solid currentColor; }
+#image-download small { display: block; margin-top: 6px; opacity: .75; }

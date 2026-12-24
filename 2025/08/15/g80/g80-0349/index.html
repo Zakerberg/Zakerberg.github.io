@@ -1480,6 +1480,32 @@ $(function () {
     </a>
 </div>
 
+    
+        <link rel="stylesheet" href="/css/image-download.css">
+<dialog id="image-download" aria-labelledby="download-title">
+    <button type="button" aria-label="关闭下载提示">×</button>
+    <h2 id="download-title">赏我一颗轴 ☕</h2>
+    <p>收藏不易，分享快乐。<br>如果喜欢这些照片，欢迎随意打赏。</p>
+    <div class="download-codes">
+        
+            <div>
+                <img loading="lazy" src="/medias/reward/wechat.jpg" alt="微信支付打赏二维码">
+                微信支付
+            </div>
+        
+            <div>
+                <img loading="lazy" src="/medias/reward/alipay.jpg" alt="支付宝打赏二维码">
+                支付宝
+            </div>
+        
+    </div>
+    <a download target="_blank" rel="noopener" autofocus><i class="fas fa-download" aria-hidden="true"></i> 免费下载原图</a>
+    <label><input type="checkbox"><span>今天不再提示</span></label>
+    <small>打赏随意，下载自由。</small>
+</dialog>
+<script defer src="/js/image-download.js"></script>
+
+    
 
     <script src="/libs/materialize/materialize.min.js"></script>
     <script src="/libs/masonry/masonry.pkgd.min.js"></script>
